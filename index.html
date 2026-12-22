@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BORDER-SHIELD-X | BGB Subsurface & Checkpost C2</title>
+<style>
+  body { background:#060a08; color:#e2e8f0; font-family:Consolas,monospace; padding:18px; }
+  header { display:flex; justify-content:space-between; border-bottom:1px solid #15803d; padding-bottom:10px; margin-bottom:16px; flex-wrap:wrap; }
+  h1 { color:#4ade80; font-size:1.35rem; margin:0; }
+  .grid { display:grid; grid-template-columns:1.3fr 1fr; gap:16px; }
+  @media(max-width:850px){ .grid{ grid-template-columns:1fr; } }
+  .card { background:#0b1812; border:1px solid #15803d; border-radius:8px; padding:14px; }
+  canvas { width:100%; height:330px; background:#030805; border:1px solid #15803d; border-radius:6px; }
+  button { background:#16a34a; color:#fff; border:none; padding:9px 13px; font-weight:bold; border-radius:5px; cursor:pointer; margin:10px 6px 0 0; }
+  button.red { background:#dc2626; }
+  .box { background:#06110c; border-left:4px solid #4ade80; padding:9px; margin-bottom:9px; font-size:0.84rem; }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>BORDER-SHIELD-X // BGB TUNNEL & CHECKPOST AI</h1><small>GPR Tunnel Radar, Non-Lethal Deterrence, Offline Biometrics & Quantum Vault</small></div>
+  <div style="text-align:right;color:#38bdf8;font-size:0.85rem;"><strong>Istiak Abir & Nusrat Jahan Orin</strong><br><small style="color:#94a3b8;">Department of ICE, BAUET</small></div>
+</header>
+<div class="grid">
+  <div class="card">
+    <canvas id="shieldMap" width="560" height="330"></canvas>
+    <button class="red" onclick="runShield('TUNNEL')">Scan GPR Tunnel & De-escalate</button>
+    <button onclick="runShield('BIO')">Checkpost Biometric & Vault</button>
+  </div>
+  <div class="card">
+    <div class="box" id="m13"><strong>MODULE 13 (GPR TUNNEL RADAR):</strong> Subsurface Ground Scan Active</div>
+    <div class="box" id="m5" style="border-color:#f59e0b;"><strong>MODULE 5 (ZERO-CASUALTY AI):</strong> Non-Lethal LRAD & Strobe Armed</div>
+    <div class="box" id="m10" style="border-color:#ef4444;"><strong>MODULE 10 (BGB-CONVOY-SAFE):</strong> Border Patrol Road Verified</div>
+    <div class="box" id="m7" style="border-color:#38bdf8;"><strong>MODULE 7 (OFFLINE BIOMETRIC):</strong> Benapole Edge-AI Gate Online</div>
+    <div class="box" id="m14" style="border-color:#a855f7;"><strong>MODULE 14 (QUANTUM VAULT):</strong> SHA3-256 Evidence Ledger Ready</div>
+  </div>
+</div>
+<script>
+const c = document.getElementById('shieldMap'), ctx = c.getContext('2d');
+function drawShield(mode){
+  ctx.clearRect(0,0,560,330);
+  ctx.fillStyle='#14261c'; ctx.fillRect(0,180,560,150);
+  ctx.fillStyle='#86efac'; ctx.fillText('SUBSURFACE GROUND LAYER (GPR SCAN ZONE)',145,172);
+  ctx.fillStyle='#38bdf8'; ctx.fillRect(70,130,22,22); ctx.fillText('BGB CHECKPOST HQ',45,120);
+
+  if(mode==='TUNNEL'){
+    ctx.strokeStyle='#ef4444'; ctx.lineWidth=4; ctx.setLineDash([6,4]);
+    ctx.beginPath(); ctx.moveTo(460,240); ctx.lineTo(240,240); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle='#fca5a5'; ctx.fillText('CROSS-BORDER TUNNEL (4.5m DEPTH)',215,265);
+    ctx.fillStyle='#f59e0b'; ctx.beginPath(); ctx.arc(380,150,8,0,Math.PI*2); ctx.fill();
+    ctx.fillText('LRAD WARNING ACTIVE',325,135);
+  } else if(mode==='BIO'){
+    ctx.fillStyle='#a855f7'; ctx.beginPath(); ctx.arc(81,141,16,0,Math.PI*2); ctx.stroke();
+    ctx.fillStyle='#d8b4fe'; ctx.fillText('BIOMETRIC MATCH -> SEALED IN VAULT',110,145);
+  }
+}
+function runShield(mode){
+  drawShield(mode);
+  if(mode==='TUNNEL'){
+    document.getElementById('m13').innerHTML = `<strong>MODULE 13 (GPR TUNNEL):</strong> <span style="color:#ef4444;">Subterranean Cavity!</span> Depth: 4.5m (24.2 ns)`;
+    document.getElementById('m5').innerHTML = `<strong>MODULE 5 (ZERO-CASUALTY AI):</strong> LRAD Acoustic Warning triggered -> Intrusion deterred`;
+    document.getElementById('m10').innerHTML = `<strong>MODULE 10 (CONVOY SAFE):</strong> Patrol route cleared of subsurface hazards`;
+  } else {
+    document.getElementById('m7').innerHTML = `<strong>MODULE 7 (OFFLINE BIOMETRIC):</strong> <span style="color:#38bdf8;">Watchlist Match!</span> Face 92% | Gait 89%`;
+    document.getElementById('m14').innerHTML = `<strong>MODULE 14 (QUANTUM VAULT):</strong> Evidence sealed -> <code>SHA3:8f4e19c2b7...</code>`;
+  }
+}
+drawShield(null);
+</script>
+</body>
+</html>
